@@ -46,6 +46,12 @@ Il mese può essere `YYYY-MM` oppure `MM/YYYY`. I mesi duplicati e i valori nega
 
 Per ogni mese: `somma su F1..F3 (prelievo × prezzo) + prelievo totale × CdispD + commercializzazione`. Per le offerte dinamiche il prezzo di fascia è `PUN(scenario, fascia) + spread`. Si paga solo il **prelievo dalla rete**. Il confronto include solo energia, dispacciamento e commercializzazione, cioè la «Spesa per la materia energia» della bolletta: trasporto, oneri e imposte sono uguali per tutti i fornitori. Ogni costo mensile è arrotondato al centesimo.
 
+## Pubblicazione (GitHub Pages)
+
+Ad ogni push su `main` la GitHub Action `.github/workflows/deploy.yml` esegue i test, costruisce l'app (`npm run build`) e la pubblica su GitHub Pages.
+In `vite.config.ts` è impostato `base: './'` (percorsi relativi), necessario perché il sito vive sotto il sottopercorso `/comparatore-prezzo-energia/`.
+Prima del primo deploy: **Settings → Pages → Source: GitHub Actions**.
+
 ## Struttura
 
 - `src/types.ts`, `src/schemas.ts`: tipi e schemi zod
